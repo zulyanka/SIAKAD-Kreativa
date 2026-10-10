@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="id" style=""><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script src="../assets/js/tailwind-config.js"></script><title>Input Presensi – SIAKAD Akademi Kreativa</title><link href="../assets/css/style.css" rel="stylesheet"/></head><body class="bg-canvas-bg font-body-md text-text-primary antialiased"><aside id="siakad-sidebar"></aside><div class="lg:pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-card/80 backdrop-blur-md border-b border-border-subtle/80 z-40 px-space-xl flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.02)] lg:left-72"><div class="flex items-center gap-space-lg"><div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-primary-surface border border-border-subtle text-primary"><span class="material-symbols-outlined text-[16px]">date_range</span><span class="font-label-sm text-label-sm font-semibold">2024/2025 - Ganjil</span></div><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-text-secondary text-[18px]">search</span><input class="w-72 lg:w-96 pl-9 pr-space-md py-1.5 rounded-lg bg-surface-container-low border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary/70 focus:outline-none focus:border-status-info focus:ring-2 focus:ring-status-info/20 transition-all" placeholder="Cari siswa, guru, kelas, atau transaksi..." type="text"/></div></div><div class="flex items-center gap-space-lg"><button class="relative p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-role-admin text-on-primary font-label-sm text-[10px] font-bold">3</span></button><div class="h-6 w-px bg-border-subtle"></div><div class="flex items-center gap-space-md pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="font-title-sm text-title-sm text-text-primary leading-tight font-semibold">Zulyan Widyaka K, S.Kom, M.Kom</span><span class="font-label-sm text-label-sm text-text-secondary font-medium"><span class="" style="letter-spacing: 0.44px;">Guru</span></span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" loading="lazy" src="../assets/img/photos/foto-19.jpg"/></div></div></header><main class="w-full pt-16 bg-canvas-bg flex-1 p-space-xl" id="konten"><div class="flex flex-col w-full space-y-space-xl">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<nav class="flex items-center gap-space-xs font-label-md text-label-md text-text-secondary">
+<a class="hover:text-primary transition-colors" data-nav="dashboard" href="dashboard-admin.html">Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="rekap-presensi.html">Presensi</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-text-primary font-medium">Input Presensi KBM</span>
+</nav>
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">Input Presensi KBM Harian</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-role-guru-surface text-role-guru font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-role-guru animate-pulse"></span>
+          Sesi Aktif
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Pencatatan kehadiran siswa secara real-time dengan deteksi dini alpa beruntun</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="inline-flex items-center gap-space-xs px-3.5 py-2 rounded-lg bg-surface-container-low text-text-secondary hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="">Riwayat Kelas</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-3.5 py-2 rounded-lg bg-surface-container-low text-text-secondary hover:text-text-primary hover:bg-surface-container font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span class="">Ekspor Jurnal</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl shadow-md p-space-xl relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-primary-surface blur-2xl pointer-events-none"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-lg relative z-10">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Mata Pelajaran</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold truncate">Matematika Terapan</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">3 Jam Pelajaran (JP)</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Kelas &amp; Tingkat</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold">XII RPL 1</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Rekayasa Perangkat Lunak</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-role-guru-surface flex items-center justify-center text-role-guru shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Guru Pengampu</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold truncate">Dra. Sri Wahyuni, M.Pd</span>
+<span class="font-label-sm text-label-sm text-text-secondary">NIP. 19780412 200212 2 003</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Jadwal Pertemuan</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold">Senin, 18 Sep 2024</span>
+<span class="font-label-sm text-label-sm text-text-secondary">07:00 - 08:30 WIB</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-role-ortu-surface flex items-center justify-center text-role-ortu shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">room_preferences</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase font-semibold">Lokasi Ruang</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold">R-201</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Gedung Teori Lt. 2</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low/70 -mx-space-xl -mb-space-xl p-space-xl rounded-b-xl">
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary font-bold">Statistik Hari Ini:</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-card font-label-sm text-label-sm text-text-secondary shadow-sm">Total: <strong class="text-text-primary ml-1">36 Siswa</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-role-guru-surface text-role-guru font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-status-hadir"></span>
+            Hadir 33
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-surface text-primary font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-status-info"></span>
+            Sakit 1
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-role-ortu-surface text-role-ortu font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-status-izin"></span>
+            Izin 1
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-role-admin font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-status-danger"></span>
+            Alpa 1
+          </span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs px-3.5 py-2 rounded-lg bg-surface-card hover:bg-primary hover:text-on-primary text-text-primary font-label-md text-label-md font-semibold transition-all shadow-sm group" id="mark-all-present-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-role-guru group-hover:text-on-primary transition-colors">done_all</span>
+<span class="">Tandai Semua Hadir</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-9 bg-surface-card rounded-xl shadow-md overflow-hidden flex flex-col">
+<div class="p-space-lg bg-surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">Daftar Kehadiran Siswa</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-secondary font-medium">7 Ditampilkan</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-text-secondary text-[18px]">search</span>
+<input class="w-56 pl-8 pr-3 py-1.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:bg-surface-card shadow-sm transition-all" placeholder="Cari nama atau NISN..." type="text"/>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-low text-text-secondary hover:text-text-primary transition-colors shadow-sm" title="Filter Rombel" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-table-data text-table-data">
+<thead>
+<tr class="bg-surface-container-low text-text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 w-12 text-center">No</th>
+<th class="py-3.5 px-4 w-32">NISN</th>
+<th class="py-3.5 px-4">Nama Siswa</th>
+<th class="py-3.5 px-4 w-16 text-center">L/P</th>
+<th class="py-3.5 px-4 w-72 text-center">Pilihan Status</th>
+<th class="py-3.5 px-4">Keterangan / Berkas</th>
+</tr>
+</thead>
+<tbody class="divide-y-0" id="attendance-tbody">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">1</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123456</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-surface text-primary font-bold flex items-center justify-center text-[12px]">AF</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Ahmad Fauzi</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Reguler</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">L</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123456" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123456" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123456" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123456" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-text-secondary text-[12px] italic">-</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">2</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123457</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-ortu-surface text-role-ortu font-bold flex items-center justify-center text-[12px]">BS</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Bella Safitri</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Reguler</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">P</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123457" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123457" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123457" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123457" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-text-secondary text-[12px] italic">-</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors bg-primary-surface/20">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">3</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123458</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-surface text-primary font-bold flex items-center justify-center text-[12px]">CW</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Candra Wijaya</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">Izin Sakit Terkonfirmasi</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">L</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123458" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123458" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123458" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123458" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-info text-[16px]">attachment</span>
+<span class="font-body-sm text-body-sm text-text-primary">Surat dokter terlampir</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-[10px] text-text-secondary uppercase">PDF</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors bg-role-ortu-surface/20">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">4</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123459</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-ortu-surface text-role-ortu font-bold flex items-center justify-center text-[12px]">DP</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Dina Pertiwi</span>
+<span class="font-label-sm text-label-sm text-role-ortu font-medium">Dispensasi Sekolah</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">P</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123459" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123459" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123459" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123459" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-izin text-[16px]">emoji_events</span>
+<span class="font-body-sm text-body-sm text-text-primary">Lomba LKS Provinsi</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">5</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123460</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-surface text-primary font-bold flex items-center justify-center text-[12px]">EP</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Eko Prasetyo</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Reguler</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">L</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123460" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123460" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123460" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123460" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-text-secondary text-[12px] italic">-</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 text-center font-medium text-text-secondary">6</td>
+<td class="py-3.5 px-4 font-mono font-medium text-text-secondary">00123461</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-ortu-surface text-role-ortu font-bold flex items-center justify-center text-[12px]">FH</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-primary">Fitri Handayani</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Reguler</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">P</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123461" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123461" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123461" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123461" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-error-container peer-checked:text-role-admin font-semibold transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-text-secondary text-[12px] italic">-</span>
+</td>
+</tr>
+<tr class="hover:bg-error-container/30 bg-error-container/15 transition-colors">
+<td class="py-3.5 px-4 text-center font-bold text-role-admin">7</td>
+<td class="py-3.5 px-4 font-mono font-semibold text-role-admin">00123462</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container text-role-admin font-bold flex items-center justify-center text-[12px]">GP</div>
+<div class="flex flex-col">
+<span class="font-bold text-role-admin">Galih Pratama</span>
+<span class="font-label-sm text-label-sm text-role-admin font-medium">Perlu Pembinaan BK</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-text-secondary font-semibold text-[11px]">L</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123462" type="radio" value="hadir"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-guru-surface peer-checked:text-role-guru font-semibold transition-all">H</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123462" type="radio" value="sakit"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-primary-surface peer-checked:text-primary font-semibold transition-all">S</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="att_00123462" type="radio" value="izin"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-ortu-surface peer-checked:text-role-ortu font-semibold transition-all">I</span>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="att_00123462" type="radio" value="alpa"/>
+<span class="flex items-center justify-center py-1 rounded font-label-sm text-label-sm text-text-secondary peer-checked:bg-role-admin peer-checked:text-on-primary font-bold shadow-sm transition-all">A</span>
+</label>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-role-admin font-medium">Tanpa keterangan</span>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-role-admin text-on-primary font-label-sm text-[10px] font-bold w-fit shadow-sm">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span class="">ALPA 4x BERTURUT-TURUT!</span>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-card flex items-center justify-between font-label-sm text-label-sm text-text-secondary">
+<span class="">Menampilkan 7 dari 36 siswa terdaftar</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2 py-0.5 rounded bg-primary-surface text-primary font-bold">1</span>
+<button class="p-1 rounded hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 space-y-space-lg">
+<div class="bg-surface-card rounded-xl shadow-md p-space-lg space-y-space-md">
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+          Ringkasan Distribusi
+        </h3>
+<div class="flex items-center justify-center py-2">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-status-hadir" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="91.6, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-headline-md text-headline-md text-text-primary font-bold">91.6%</span>
+<span class="font-label-sm text-[10px] text-text-secondary uppercase">Kehadiran</span>
+</div>
+</div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-2 text-text-secondary">
+<span class="w-2.5 h-2.5 rounded-full bg-status-hadir"></span> Hadir
+            </span>
+<span class="font-bold text-text-primary">33 Siswa</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-2 text-text-secondary">
+<span class="w-2.5 h-2.5 rounded-full bg-status-info"></span> Sakit
+            </span>
+<span class="font-bold text-text-primary">1 Siswa</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-2 text-text-secondary">
+<span class="w-2.5 h-2.5 rounded-full bg-status-izin"></span> Izin
+            </span>
+<span class="font-bold text-text-primary">1 Siswa</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-2 text-text-secondary">
+<span class="w-2.5 h-2.5 rounded-full bg-status-danger"></span> Alpa
+            </span>
+<span class="font-bold text-role-admin">1 Siswa</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl shadow-md p-space-lg space-y-space-sm relative overflow-hidden">
+<div class="w-1.5 absolute left-0 top-0 bottom-0 bg-role-admin"></div>
+<div class="flex items-center gap-2 text-role-admin">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Deteksi Otomatis</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+          Siswa <strong class="text-text-primary font-semibold">Galih Pratama</strong> tercatat alpa lebih dari 3 pertemuan berurutan. Sistem secara otomatis menyiapkan draft panggilan orang tua dan rujukan ke Bimbingan Konseling (BK).
+        </p>
+<button class="w-full py-2 px-3 rounded-lg bg-error-container text-role-admin hover:bg-role-admin hover:text-on-primary font-label-md text-label-md font-semibold transition-all text-center" type="button">
+          Tinjau Catatan BK
+        </button>
+</div>
+<div class="bg-surface-card rounded-xl shadow-md p-space-lg space-y-space-sm">
+<span class="font-label-md text-label-md font-bold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">info</span>
+          Petunjuk Singkat
+        </span>
+<ul class="font-body-sm text-body-sm text-text-secondary space-y-1.5 pl-4 list-disc marker:text-primary">
+<li class="">Pilih radio button untuk memperbarui status individual.</li>
+<li class="">Lampiran izin/sakit langsung terhubung dengan portal orang tua.</li>
+<li class="">Sinkronisasi akan mengunci jurnal harian guru pengampu.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sticky bottom-4 z-30 bg-surface-card/95 backdrop-blur-xl rounded-xl shadow-xl p-space-md md:px-space-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-md">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-status-hadir animate-pulse"></div>
+<span class="font-title-sm text-title-sm text-text-primary font-bold">Ringkasan:</span>
+<span class="font-body-sm text-body-sm text-text-secondary">
+<strong class="text-role-guru">33 Hadir</strong> (91.6%), 1 Sakit, 1 Izin, <strong class="text-role-admin">1 Alpa</strong>
+</span>
+</div>
+<div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/70 text-role-admin font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">crisis_alert</span>
+<span class="">1 Siswa alpa &gt; 3x (Notifikasi otomatis dikirim ke BK &amp; Orang Tua)</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-text-secondary hover:text-text-primary font-label-md text-label-md font-semibold transition-all" id="reset-btn" type="button">
+        Batal / Reset
+      </button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md font-semibold shadow-md active:scale-95 transition-all" id="save-presensi-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_sync</span>
+<span class="">Simpan &amp; Sinkronisasi Presensi</span>
+</button>
+</div>
+</div>
+</div>
+</main><footer class="sk-footer">© 2026 SIAKAD · SMP Negeri Pamulang (Akademi Kreativa) · Tugas Pemrograman Web II</footer></div><div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-md p-space-md" id="global-confirmation-modal"><div class="bg-surface-card/95 backdrop-blur-xl border border-border-subtle/80 rounded-xl shadow-2xl max-w-md w-full p-space-xl space-y-space-lg"><div class="flex items-center gap-space-md"><div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-error"><span class="material-symbols-outlined text-[22px]">warning</span></div><div><h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">Konfirmasi Tindakan</h3><p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Apakah Anda yakin ingin memproses data ini?</p></div></div><div class="p-space-md bg-canvas-bg rounded-lg border border-border-subtle font-body-sm text-body-sm text-text-primary">Tindakan ini akan mempengaruhi catatan sistem akademik secara permanen.</div><div class="flex items-center justify-end gap-space-md pt-space-xs"><button class="px-space-md py-2 rounded-lg border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-canvas-bg transition-colors" type="button">Batal</button><button class="px-space-lg py-2 rounded-lg bg-role-admin text-on-primary font-label-md text-label-md font-semibold hover:bg-role-admin-dark transition-colors shadow-sm" type="button">Konfirmasi</button></div></div></div>
+<script defer="" src="../assets/js/app.js"></script><script defer="" src="../assets/js/pages/input-presensi.js"></script></body></html>

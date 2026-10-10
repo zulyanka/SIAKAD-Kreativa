@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="id" style=""><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script src="../assets/js/tailwind-config.js"></script><title>Keuangan SPP – SIAKAD Akademi Kreativa</title><link href="../assets/css/style.css" rel="stylesheet"/></head><body class="bg-canvas-bg font-body-md text-text-primary antialiased"><aside id="siakad-sidebar"></aside><div class="lg:pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-card/80 backdrop-blur-md border-b border-border-subtle/80 z-40 px-space-xl flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.02)] lg:left-72"><div class="flex items-center gap-space-lg"><div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-primary-surface border border-border-subtle text-primary"><span class="material-symbols-outlined text-[16px]">date_range</span><span class="font-label-sm text-label-sm font-semibold">2024/2025 - Ganjil</span></div><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-text-secondary text-[18px]">search</span><input class="w-72 lg:w-96 pl-9 pr-space-md py-1.5 rounded-lg bg-surface-container-low border border-border-subtle font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary/70 focus:outline-none focus:border-status-info focus:ring-2 focus:ring-status-info/20 transition-all" placeholder="Cari siswa, guru, kelas, atau transaksi..." type="text"/></div></div><div class="flex items-center gap-space-lg"><button class="relative p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-role-admin text-on-primary font-label-sm text-[10px] font-bold">3</span></button><div class="h-6 w-px bg-border-subtle"></div><div class="flex items-center gap-space-md pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="font-title-sm text-title-sm text-text-primary leading-tight font-semibold">Zulyan Widyaka K, S.Kom, M.Kom</span><span class="font-label-sm text-label-sm text-text-secondary font-medium"><span class="" style="letter-spacing: 0.44px;">Guru</span></span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" loading="lazy" src="../assets/img/photos/foto-20.jpg"/></div></div></header><main class="w-full pt-16 bg-canvas-bg flex-1 p-space-xl" id="konten"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-space-xl">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<nav class="flex items-center gap-space-xs font-label-md text-label-md text-text-secondary">
+<span class="">Dashboard</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="">Keuangan</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Tagihan &amp; Pembayaran SPP</span>
+</nav>
+<div class="flex items-baseline gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">Manajemen Keuangan SPP</h1>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded-full bg-primary-surface text-primary font-semibold">TA 2024/2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Kelola penagihan bulanan, verifikasi transfer manual, integrasi payment gateway, dan otomasi penagihan tunggakan siswa.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-card text-text-primary font-label-md text-label-md font-semibold shadow-sm hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-role-guru">file_download</span>
+<span class="">Export Rekap Keuangan</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-hover transition-all" onclick="document.getElementById('modal-generate-tagihan').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_card</span>
+<span class="">Generate Tagihan Baru</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="relative overflow-hidden bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Total Tagihan Bulan Ini</span>
+<span class="font-headline-md text-headline-md text-text-primary font-bold mt-1">Rp 623.500.000</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-surface text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm text-text-secondary">
+<span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-primary"></span> 1.247 Siswa Terdaftar</span>
+<span class="text-text-primary font-semibold">100% Target</span>
+</div>
+</div>
+<div class="relative overflow-hidden bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Terbayar / Lunas</span>
+<span class="font-headline-md text-headline-md text-role-guru font-bold mt-1">Rp 543.500.000</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-role-guru-surface text-role-guru flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">task_alt</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-text-secondary">1.087 Siswa Terverifikasi</span>
+<span class="text-role-guru font-bold">87.1%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-role-guru h-full rounded-full" style="width: 87.1%"></div>
+</div>
+</div>
+</div>
+<div class="relative overflow-hidden bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Menunggu Konfirmasi</span>
+<span class="font-headline-md text-headline-md text-status-izin font-bold mt-1">Rp 55.000.000</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-role-ortu-surface text-role-ortu flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-text-secondary font-medium">110 Siswa Unggah Slip</span>
+<span class="px-space-xs py-0.5 rounded bg-role-ortu-surface text-role-ortu font-semibold">Perlu Tindakan</span>
+</div>
+</div>
+<div class="relative overflow-hidden bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Tunggakan Lewat Tempo</span>
+<span class="font-headline-md text-headline-md text-status-danger font-bold mt-1">Rp 25.000.000</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">warning_amber</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-status-danger font-medium">50 Siswa (H+15 Hari)</span>
+<button class="text-primary font-semibold hover:underline flex items-center gap-0.5" type="button">
+            Blast WA <span class="material-symbols-outlined text-[14px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<div class="md:col-span-4 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary text-[18px]">search</span>
+<input class="w-full pl-9 pr-space-md py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary/70 focus:outline-none focus:bg-surface-card transition-all" id="filter-search" placeholder="Cari berdasarkan NISN atau Nama Siswa..." type="text"/>
+</div>
+<div class="md:col-span-8 flex flex-wrap items-center justify-end gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">calendar_month</span>
+<select class="bg-transparent font-label-md text-label-md text-text-primary focus:outline-none pr-space-sm font-semibold cursor-pointer">
+<option selected="" value="2024-09">September 2024</option>
+<option value="2024-08">Agustus 2024</option>
+<option value="2024-07">Juli 2024</option>
+<option value="2024-10">Oktober 2024 (Mendatang)</option>
+</select>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">filter_alt</span>
+<select class="bg-transparent font-label-md text-label-md text-text-primary focus:outline-none pr-space-sm font-semibold cursor-pointer">
+<option value="all">Semua Status</option>
+<option value="lunas">Lunas</option>
+<option value="menunggu">Menunggu Konfirmasi</option>
+<option value="belum">Belum Bayar</option>
+<option value="tunggakan">Tunggakan</option>
+</select>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-text-secondary text-[18px]">class</span>
+<select class="bg-transparent font-label-md text-label-md text-text-primary focus:outline-none pr-space-sm font-semibold cursor-pointer">
+<option value="all">Semua Kelas</option>
+<option value="XII RPL 1">XII RPL 1</option>
+<option value="XII RPL 2">XII RPL 2</option>
+<option value="XI AKT 1">XI AKT 1</option>
+<option value="X TKJ 1">X TKJ 1</option>
+</select>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-low text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Muat Ulang Data" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left font-table-data text-table-data">
+<thead>
+<tr class="bg-surface-container-low text-text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">No</th>
+<th class="py-3 px-space-md font-semibold">NISN</th>
+<th class="py-3 px-space-md font-semibold">Nama Siswa</th>
+<th class="py-3 px-space-md font-semibold">Kelas</th>
+<th class="py-3 px-space-md font-semibold">Periode</th>
+<th class="py-3 px-space-md font-semibold">Nominal</th>
+<th class="py-3 px-space-md font-semibold">Metode Pembayaran</th>
+<th class="py-3 px-space-md font-semibold">Status</th>
+<th class="py-3 px-space-md font-semibold text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-md text-text-secondary font-mono">01</td>
+<td class="py-3.5 px-space-md font-mono text-text-primary font-medium">0065412890</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-siswa-surface text-role-siswa font-bold flex items-center justify-center font-label-sm text-label-sm">
+                    AF
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Ahmad Fauzi</span>
+<span class="font-label-sm text-label-sm text-text-secondary">VA: 880912006541</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-primary">XII RPL 1</td>
+<td class="py-3.5 px-space-md text-text-secondary">Sept 2024</td>
+<td class="py-3.5 px-space-md font-semibold font-mono text-text-primary">Rp 500.000</td>
+<td class="py-3.5 px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-low text-text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-role-guru">qr_code_2</span>
+<span class="">QRIS (Midtrans)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-role-guru-surface text-role-guru font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-role-guru"></span>
+                  Lunas
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container-low text-primary hover:bg-primary-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span class="">Lihat Kwitansi</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-low/20">
+<td class="py-3.5 px-space-md text-text-secondary font-mono">02</td>
+<td class="py-3.5 px-space-md font-mono text-text-primary font-medium">0065412891</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-siswa-surface text-role-siswa font-bold flex items-center justify-center font-label-sm text-label-sm">
+                    BS
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Bella Safitri</span>
+<span class="font-label-sm text-label-sm text-text-secondary">VA: 880912006542</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-primary">XII RPL 1</td>
+<td class="py-3.5 px-space-md text-text-secondary">Sept 2024</td>
+<td class="py-3.5 px-space-md font-semibold font-mono text-text-primary">Rp 500.000</td>
+<td class="py-3.5 px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-low text-text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-status-info">account_balance</span>
+<span class="">Virtual Account BCA</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-role-guru-surface text-role-guru font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-role-guru"></span>
+                  Lunas
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container-low text-primary hover:bg-primary-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span class="">Lihat Kwitansi</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-md text-text-secondary font-mono">03</td>
+<td class="py-3.5 px-space-md font-mono text-text-primary font-medium">0065412902</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-ortu-surface text-role-ortu font-bold flex items-center justify-center font-label-sm text-label-sm">
+                    CW
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Candra Wijaya</span>
+<span class="font-label-sm text-label-sm text-status-izin font-medium">Slip: slip-bni-CW.jpg</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-primary">XII RPL 2</td>
+<td class="py-3.5 px-space-md text-text-secondary">Sept 2024</td>
+<td class="py-3.5 px-space-md font-semibold font-mono text-text-primary">Rp 500.000</td>
+<td class="py-3.5 px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-low text-text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-role-ortu">receipt</span>
+<span class="">Transfer Bank (Manual)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-role-ortu-surface text-role-ortu font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-izin"></span>
+                  Menunggu Verifikasi
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-status-izin text-on-primary hover:bg-role-ortu font-label-sm text-label-sm font-semibold transition-colors shadow-sm" onclick="document.getElementById('modal-verifikasi-bukti').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="">Verifikasi Bukti</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-low/20">
+<td class="py-3.5 px-space-md text-text-secondary font-mono">04</td>
+<td class="py-3.5 px-space-md font-mono text-text-primary font-medium">0065413014</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-role-siswa-surface text-role-siswa font-bold flex items-center justify-center font-label-sm text-label-sm">
+                    DP
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Dina Pertiwi</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Loket TU: Kasir #01</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-primary">XI AKT 1</td>
+<td class="py-3.5 px-space-md text-text-secondary">Sept 2024</td>
+<td class="py-3.5 px-space-md font-semibold font-mono text-text-primary">Rp 500.000</td>
+<td class="py-3.5 px-space-md">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-low text-text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">point_of_sale</span>
+<span class="">Tunai (Kasir TU)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-role-guru-surface text-role-guru font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-role-guru"></span>
+                  Lunas
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container-low text-primary hover:bg-primary-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span class="">Cetak Kwitansi</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-space-md text-text-secondary font-mono">05</td>
+<td class="py-3.5 px-space-md font-mono text-text-primary font-medium">0065412895</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container text-error font-bold flex items-center justify-center font-label-sm text-label-sm">
+                    GP
+                  </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-text-primary font-semibold">Galih Pratama</span>
+<span class="font-label-sm text-label-sm text-status-danger font-semibold">Tempo: 10 Sept 2024</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-text-primary">XII RPL 1</td>
+<td class="py-3.5 px-space-md text-text-secondary">Sept 2024</td>
+<td class="py-3.5 px-space-md font-semibold font-mono text-status-danger">Rp 500.000</td>
+<td class="py-3.5 px-space-md">
+<span class="text-text-secondary italic font-body-sm text-body-sm">Belum Memilih</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-status-danger font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+                  Tunggakan (H+15)
+                </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-role-admin text-on-primary hover:bg-role-admin-dark font-label-sm text-label-sm font-semibold transition-colors shadow-sm" onclick="alert('Notifikasi peringatan SPP berhasil dikirimkan ke nomor WhatsApp Orang Tua Galih Pratama (+628123456789)')" type="button">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span class="">Kirim Tagihan WA</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs font-label-md text-label-md text-text-secondary">
+<div class="flex items-center gap-space-sm">
+<span class="">Menampilkan 1-5 dari 1.247 tagihan</span>
+<span class="text-surface-container">|</span>
+<span class="text-text-primary font-medium">Halaman 1 dari 250</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-1.5 rounded-lg bg-surface-container-low text-text-secondary/50 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-primary text-on-primary font-semibold" type="button">1</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-text-primary hover:bg-surface-container" type="button">2</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-text-primary hover:bg-surface-container" type="button">3</button>
+<span class="px-1 text-text-secondary">...</span>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-text-primary hover:bg-surface-container" type="button">250</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low text-text-primary hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-space-md" id="modal-verifikasi-bukti">
+<div class="bg-surface-card rounded-xl shadow-2xl max-w-2xl w-full p-space-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-role-ortu-surface text-role-ortu flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold">Verifikasi Bukti Transfer Manual</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Cek kecocokan nominal rekening koran sebelum mengubah status menjadi lunas</p>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="document.getElementById('modal-verifikasi-bukti').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Lampiran Bukti Pengirim</span>
+<div class="relative w-full h-64 rounded-lg overflow-hidden bg-surface-container flex flex-col items-center justify-center group cursor-pointer shadow-inner">
+<img alt="A clean top-down photographic shot of a mobile banking transfer receipt screen for Indonesian Rupiah, displayed with hig" class="w-full h-full object-cover" loading="lazy" src="../assets/img/photos/foto-21.jpg"/>
+<div class="absolute inset-0 bg-inverse-surface/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-on-primary transition-opacity">
+<span class="material-symbols-outlined text-[28px]">zoom_in</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-text-secondary mt-1">
+<span class="">slip-bni-CW.jpg (1.2 MB)</span>
+<span class="text-primary font-semibold cursor-pointer hover:underline">Unduh Asli</span>
+</div>
+</div>
+<div class="flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-text-secondary">Nama Siswa &amp; Kelas</span>
+<span class="font-title-sm text-title-sm text-text-primary font-bold">Candra Wijaya (XII RPL 2)</span>
+<span class="font-body-sm text-body-sm text-text-secondary font-mono">NISN: 0065412902</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary">Bank Penerima</span>
+<span class="font-body-md text-body-md text-text-primary font-semibold">BNI Cab. Solo</span>
+<span class="font-label-sm text-label-sm text-text-secondary">0412891024</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary">Waktu Unggah</span>
+<span class="font-body-md text-body-md text-text-primary font-semibold">24 Sept 2024</span>
+<span class="font-label-sm text-label-sm text-text-secondary">14:28 WIB</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-primary-surface flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold uppercase">Nominal Terkonfirmasi</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-primary font-bold">Rp 500.000</span>
+<span class="font-label-sm text-label-sm text-role-guru font-semibold">(Sesuai Tagihan)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-text-secondary font-semibold">Catatan Verifikator (Opsional)</label>
+<input class="w-full px-space-md py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary placeholder:text-text-secondary/70 focus:outline-none focus:bg-surface-card transition-all" placeholder="Mis: Mutasi rekening cocok no ref #98821..." type="text"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low font-label-md text-label-md text-text-primary hover:bg-surface-container transition-colors font-semibold" onclick="document.getElementById('modal-verifikasi-bukti').classList.add('hidden')" type="button">
+              Tolak / Minta Ulang
+            </button>
+<button class="px-space-lg py-2 rounded-lg bg-role-guru text-on-primary font-label-md text-label-md font-semibold hover:bg-role-guru-dark transition-colors shadow-md flex items-center gap-1.5" onclick="document.getElementById('modal-verifikasi-bukti').classList.add('hidden'); alert('Pembayaran SPP Candra Wijaya berhasil diverifikasi dan kwitansi otomatis terbit.')" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="">Konfirmasi Lunas</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-space-md" id="modal-generate-tagihan">
+<div class="bg-surface-card rounded-xl shadow-2xl max-w-lg w-full p-space-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-surface text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">add_card</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-bold">Generate Tagihan SPP Massal</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Buat invoice otomatis untuk seluruh siswa aktif</p>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors" onclick="document.getElementById('modal-generate-tagihan').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-text-secondary font-semibold">Periode Tagihan</label>
+<div class="flex items-center gap-space-sm">
+<select class="w-full px-space-md py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary focus:outline-none">
+<option selected="" value="2024-10">Oktober 2024</option>
+<option value="2024-11">November 2024</option>
+<option value="2024-12">Desember 2024</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-text-secondary font-semibold">Tingkat Kelas / Sasaran</label>
+<select class="w-full px-space-md py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary focus:outline-none">
+<option value="all">Semua Siswa Aktif (1.247 Siswa)</option>
+<option value="12">Hanya Kelas XII (415 Siswa)</option>
+<option value="11">Hanya Kelas XI (410 Siswa)</option>
+<option value="10">Hanya Kelas X (422 Siswa)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-text-secondary font-semibold">Jatuh Tempo Pembayaran</label>
+<input class="w-full px-space-md py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-text-primary focus:outline-none" type="date" value="2024-10-10"/>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-md text-label-md text-text-secondary">
+<span class="">Nominal Standar per Siswa</span>
+<span class="text-text-primary font-semibold">Rp 500.000</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-text-secondary">
+<span class="">Estimasi Total Tagihan</span>
+<span class="text-primary font-bold">Rp 623.500.000</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low font-label-md text-label-md text-text-primary hover:bg-surface-container transition-colors font-semibold" onclick="document.getElementById('modal-generate-tagihan').classList.add('hidden')" type="button">
+          Batal
+        </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-hover transition-colors shadow-md flex items-center gap-1.5" onclick="document.getElementById('modal-generate-tagihan').classList.add('hidden'); alert('Berhasil mengenerate 1.247 invoice tagihan SPP untuk periode Oktober 2024.')" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="">Proses Generate Massal</span>
+</button>
+</div>
+</div>
+</div>
+</div></main><footer class="sk-footer">© 2026 SIAKAD · SMP Negeri Pamulang (Akademi Kreativa) · Tugas Pemrograman Web II</footer></div><div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-md p-space-md" id="global-confirmation-modal"><div class="bg-surface-card/95 backdrop-blur-xl border border-border-subtle/80 rounded-xl shadow-2xl max-w-md w-full p-space-xl space-y-space-lg"><div class="flex items-center gap-space-md"><div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-error"><span class="material-symbols-outlined text-[22px]">warning</span></div><div><h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">Konfirmasi Tindakan</h3><p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Apakah Anda yakin ingin memproses data ini?</p></div></div><div class="p-space-md bg-canvas-bg rounded-lg border border-border-subtle font-body-sm text-body-sm text-text-primary">Tindakan ini akan mempengaruhi catatan sistem akademik secara permanen.</div><div class="flex items-center justify-end gap-space-md pt-space-xs"><button class="px-space-md py-2 rounded-lg border border-border-subtle font-label-md text-label-md text-text-primary hover:bg-canvas-bg transition-colors" type="button">Batal</button><button class="px-space-lg py-2 rounded-lg bg-role-admin text-on-primary font-label-md text-label-md font-semibold hover:bg-role-admin-dark transition-colors shadow-sm" type="button">Konfirmasi</button></div></div></div>
+<script defer="" src="../assets/js/app.js"></script></body></html>
