@@ -270,7 +270,7 @@ app.delete('/api/jadwal/:id', auth, allow('admin'), H(async (req, res) => {
 app.get('/api/presensi/kelas', auth, allow('guru'), H(async (req, res) => {
   const kls = str(req.query.kelas), tgl = str(req.query.tanggal) || today();
   await bolehKelas(req, kls); if (!tglOk(tgl)) throw bad('Format tanggal tidak valid.');
-  const rows = await db.all('SELECT s.id AS siswa_id, s.nisn, s.nama, p.status FROM siswa s LEFT JOIN presensi p ON p.siswa_id = s.id AND p.tanggal = ? WHERE s.kelas = ? AND s.status = ? ORDER BY s.nama', [tgl, kls, 'Aktif']);
+  const rows = await db.all('SELECT s.id AS siswa_id, s.nisn, s.nama, s.hp, p.status FROM siswa s LEFT JOIN presensi p ON p.siswa_id = s.id AND p.tanggal = ? WHERE s.kelas = ? AND s.status = ? ORDER BY s.nama', [tgl, kls, 'Aktif']);
   res.json({ kelas: kls, tanggal: tgl, siswa: rows });
 }));
 app.post('/api/presensi/bulk', auth, allow('guru'), H(async (req, res) => {
@@ -279,10 +279,17 @@ app.post('/api/presensi/bulk', auth, allow('guru'), H(async (req, res) => {
   if (!tglOk(str(tanggal))) throw bad('Tanggal wajib diisi (format YYYY-MM-DD).');
   if (tanggal > today()) throw bad('Presensi tidak bisa diisi untuk tanggal yang belum terjadi.');
   if (!Array.isArray(items) || !items.length || items.some(i => !STATUS_HADIR.includes(i.status))) throw bad('Daftar presensi (hadir/sakit/izin/alpa) wajib diisi.');
-  const ids = new Set((await db.all('SELECT id FROM siswa WHERE kelas = ?', [kls])).map(r => r.id));
-  if (items.some(i => !ids.has(int(i.siswa_id)))) throw forbid('Ada siswa yang bukan anggota kelas ini.');
+  const siswaKelas = await db.all('SELECT id, nama, hp FROM siswa WHERE kelas = ?', [kls]);
+  const map = new Map(siswaKelas.map(s => [s.id, s]));
+  if (items.some(i => !map.has(int(i.siswa_id)))) throw forbid('Ada siswa yang bukan anggota kelas ini.');
   await db.tx(async q => { for (const i of items) await q.run('INSERT INTO presensi (siswa_id,tanggal,status) VALUES (?,?,?) ON CONFLICT (siswa_id,tanggal) DO UPDATE SET status = excluded.status', [int(i.siswa_id), tanggal, i.status]); });
-  res.json({ pesan: `Presensi ${items.length} siswa kelas ${kls} tanggal ${tanggal} tersimpan.` });
+  const LABEL_STATUS = { sakit: 'Sakit', izin: 'Izin', alpa: 'Alpa' };
+  const notifWA = items.filter(i => i.status !== 'hadir').map(i => {
+    const s = map.get(int(i.siswa_id));
+    const pesan = `Assalamualaikum, Bapak/Ibu Orang Tua/Wali dari ananda ${s.nama}. Kami informasikan bahwa pada presensi tanggal ${tanggal} di kelas ${kls}, ananda tercatat *${LABEL_STATUS[i.status]}*. Terima kasih atas perhatiannya. - Wali Kelas ${kls}, SIAKAD Akademi Kreativa.`;
+    return { siswa_id: s.id, nama: s.nama, status: i.status, hp: s.hp, pesan };
+  });
+  res.json({ pesan: `Presensi ${items.length} siswa kelas ${kls} tanggal ${tanggal} tersimpan.`, notifWA });
 }));
 // rekap per kelas (admin: semua kelas, guru: kelas yang diampu)
 app.get('/api/presensi/rekap', auth, allow('admin', 'guru'), H(async (req, res) => {
@@ -542,8 +549,9 @@ app.get('/api/dashboard', auth, H(async (req, res) => {
     const pr = await db.all('SELECT status, COUNT(*) AS n FROM presensi WHERE siswa_id = ? GROUP BY status', [ref]), c = { hadir: 0, sakit: 0, izin: 0, alpa: 0 }; pr.forEach(r => { c[r.status] = +r.n; });
     const nl = (await db.all('SELECT mapel, tugas, kuis, uts, uas FROM nilai WHERE siswa_id = ? ORDER BY mapel', [ref])).map(nilaiRow);
     const tg = await db.all("SELECT * FROM tagihan WHERE siswa_id = ? AND status <> 'Lunas' ORDER BY id", [ref]);
+    const kw = await db.get('SELECT g.nama, g.hp FROM kelas k JOIN guru g ON g.id = k.wali_id WHERE k.nama = ?', [s.kelas]);
     Object.assign(out, { siswa: { id: s.id, nama: s.nama, nisn: s.nisn, kelas: s.kelas }, kehadiran: { ...c, total: c.hadir + c.sakit + c.izin + c.alpa, persen: persen(c.hadir, c.hadir + c.sakit + c.izin + c.alpa) },
-      nilai: nl, rata: rata(nl.map(x => x.na)), tagihanBelum: tg, jadwalHariIni: await jadwalHari('j.kelas = ?', [s.kelas]),
+      nilai: nl, rata: rata(nl.map(x => x.na)), tagihanBelum: tg, jadwalHariIni: await jadwalHari('j.kelas = ?', [s.kelas]), waliKelas: kw || null,
       pengumuman: await db.all("SELECT judul, dibuat FROM pengumuman WHERE target IN ('Semua', ?) ORDER BY disematkan DESC, id DESC LIMIT 3", [TARGET_ROLE[role]]) });
   }
   res.json(out);

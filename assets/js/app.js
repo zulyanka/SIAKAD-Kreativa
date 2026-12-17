@@ -51,7 +51,7 @@
       }
     });
     aside.setAttribute('aria-label', 'Sidebar navigasi');
-    aside.innerHTML = '<div class="sk-brand"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRR8lMYDFCx4K-zqIw3fCLIpcDOuVoX-dzOqwKO6F4Gg7xjFQ3zY7T2UV6Q7RgtHw61RrUE6vCuupfw7JoNM1ttWTR60UeR8uigOc6j2AlPRIqwQuiMDW7qOBJS4k9Nbtz6EabTRgF4PHf292n2mFvzgwXgU5yjMjNrk6Fx0uQy0p9GfPE7-8YClWak7sEsXAWRFqm2g1Xg7rr4JZQ-1JBiywdWms4Fq_VaUYQCg12746pfNCbK5x4MKW5COYdBQdytr0" alt="Logo Akademi Kreativa" onerror="this.onerror=null;this.src=\'../assets/img/fallback/logo-emblem.svg\'"><div><b>SIAKAD</b><small>Akademi Kreativa</small></div></div><nav class="sk-nav" aria-label="Menu utama">' + html + '</nav>' +
+    aside.innerHTML = '<div class="sk-brand"><img src="../assets/img/logo-akademi-kreativa.png" alt="Logo Akademi Kreativa" onerror="this.onerror=null;this.src=\'../assets/img/fallback/logo-emblem.svg\'"><div><b>SIAKAD</b><small>Akademi Kreativa</small></div></div><nav class="sk-nav" aria-label="Menu utama">' + html + '</nav>' +
       '<div class="sk-user"><div class="sk-card"><div class="sk-av" style="background:' + WARNA[me.role] + '">' + K.esc(me.nama.charAt(0)) + '</div><div><b>' + K.esc(me.nama) + '</b><span class="sk-badge" style="background:' + WARNA[me.role] + '">' + LABEL[me.role] + '</span></div></div><button class="sk-row sk-out" type="button" id="sk-logout">' + ic('logout') + '<span>Keluar</span></button></div>';
     var groups = aside.querySelectorAll('.sk-group');
     function setH(g) { var s = g.querySelector('.sk-sub'); s.style.maxHeight = g.classList.contains('open') ? s.scrollHeight + 'px' : '0'; g.firstElementChild.setAttribute('aria-expanded', g.classList.contains('open')); }
@@ -67,7 +67,7 @@
     h.innerHTML = '<div class="sk-hl"><button type="button" class="sk-burger" id="sk-burger" aria-label="Buka/tutup sidebar">' + ic('menu') + '</button><span class="sk-ptitle">' + K.esc(judul(menu) || 'SIAKAD') + '</span>' +
       '<span class="sk-chip sk-hide-sm">' + ic('date_range') + K.esc(meta.tahunAjaran.tahun + ' - ' + meta.tahunAjaran.semester) + '</span></div>' +
       '<div class="sk-hr"><button type="button" class="sk-iconbtn" id="sk-bell" aria-label="Notifikasi">' + ic('notifications') + '<span class="sk-dot sk-hidden" id="sk-bellN">0</span></button>' +
-      '<button type="button" class="sk-me" id="sk-me"><div class="sk-hide-sm"><b>' + K.esc(me.nama) + '</b><small>' + LABEL[me.role] + '</small></div>' + K.ini(me.nama, WARNA[me.role]) + '</button></div>';
+      '<button type="button" class="sk-me" id="sk-me"><div class="sk-hide-sm"><b>' + K.esc(me.nama) + '</b><small>' + LABEL[me.role] + '</small></div>' + K.avatar(me.nama, WARNA[me.role]) + '</button></div>';
     document.getElementById('sk-burger').addEventListener('click', function () { document.body.classList.toggle(window.innerWidth >= 1024 ? 'sk-collapsed' : 'sk-open'); });
     document.getElementById('sk-me').addEventListener('click', function (e) {
       UI.dropdown(e.currentTarget, '<button class="sk-drop-i" data-go="profil.html">' + ic('person') + '<span>Profil & Ganti Sandi</span></button><button class="sk-drop-i" data-go="logout">' + ic('logout') + '<span>Keluar</span></button>',

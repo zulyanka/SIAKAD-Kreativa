@@ -170,18 +170,18 @@ const tglMundur = n => { const d = new Date(); d.setDate(d.getDate() - n); retur
   // ---------- alur 6: presensi guru -> terlihat siswa/ortu/admin ----------
   const tgl = tglMundur(30);
   const dp = (await call('GET', `/api/presensi/kelas?kelas=IX-A&tanggal=${tgl}`, null, T.guru)).j;
-  cek('guru memuat daftar presensi kelas', dp.siswa && dp.siswa.length === 8);
+  cek('guru memuat daftar presensi kelas', dp.siswa && dp.siswa.length === 20);
   const items = dp.siswa.map(s => ({ siswa_id: s.siswa_id, status: s.siswa_id === me.ref ? 'sakit' : 'hadir' }));
   cek('guru menyimpan presensi', (await call('POST', '/api/presensi/bulk', { kelas: 'IX-A', tanggal: tgl, items }, T.guru)).s === 200);
   cek('simpan ulang tidak menggandakan', (await call('POST', '/api/presensi/bulk', { kelas: 'IX-A', tanggal: tgl, items }, T.guru)).s === 200);
   const ps = (await call('GET', '/api/presensi/saya', null, T.ortu)).j;
   cek('ortu melihat presensi anak (sakit)', ps.riwayat.some(r => r.tanggal === tgl && r.status === 'sakit') && ps.total >= 11);
   const rk = (await call('GET', `/api/presensi/rekap?kelas=IX-A&dari=${tgl}&sampai=${tgl}`, null, T.admin)).j;
-  cek('admin melihat rekap kelas (filter tanggal)', rk.siswa.length === 8 && rk.siswa.find(s => s.siswa_id === me.ref).sakit === 1 && rk.siswa.find(s => s.siswa_id === me.ref).total === 1);
+  cek('admin melihat rekap kelas (filter tanggal)', rk.siswa.length === 20 && rk.siswa.find(s => s.siswa_id === me.ref).sakit === 1 && rk.siswa.find(s => s.siswa_id === me.ref).total === 1);
 
   // ---------- alur 7: nilai guru -> terlihat siswa/rapor ----------
   const dn = (await call('GET', '/api/nilai/kelas?kelas=IX-A&mapel=Informatika', null, T.guru)).j;
-  cek('guru memuat nilai kelas', dn.siswa && dn.siswa.length === 8);
+  cek('guru memuat nilai kelas', dn.siswa && dn.siswa.length === 20);
   const nilai = dn.siswa.map(s => ({ siswa_id: s.siswa_id, tugas: s.siswa_id === me.ref ? 100 : 80, kuis: s.siswa_id === me.ref ? 100 : 80, uts: s.siswa_id === me.ref ? 100 : 80, uas: s.siswa_id === me.ref ? 100 : 80 }));
   cek('nilai di luar 0-100 ditolak', (await call('POST', '/api/nilai/bulk', { kelas: 'IX-A', mapel: 'Informatika', items: [{ ...nilai[0], uas: 101 }] }, T.guru)).s === 400);
   cek('guru menyimpan nilai', (await call('POST', '/api/nilai/bulk', { kelas: 'IX-A', mapel: 'Informatika', items: nilai }, T.guru)).s === 200);

@@ -17,10 +17,24 @@ const GURU = [
   ['199001302015032002', 'Lestari Dewi, S.Pd', 'PPKn']];
 const WALI = { 'IX-A': 0, 'VIII-A': 1, 'VII-A': 3, 'IX-B': 5 };   // indeks GURU
 const KELAS = [['IX-A', 9], ['IX-B', 9], ['VIII-A', 8], ['VII-A', 7]];
-const NAMA = ['Ahmad Fauzi', 'Siti Aminah', 'Budi Prasetyo', 'Dewi Lestari', 'Rizki Ramadhan', 'Putri Maharani', 'Dimas Aditya', 'Nabila Zahra',
+// 20 siswa per kelas (80 total), urut mengikuti urutan KELAS: IX-A, IX-B, VIII-A, VII-A
+const NAMA = [
+  // IX-A
+  'Ahmad Fauzi', 'Siti Aminah', 'Budi Prasetyo', 'Dewi Lestari', 'Rizki Ramadhan', 'Putri Maharani', 'Dimas Aditya', 'Nabila Zahra',
+  'Muhammad Iqbal', 'Andika Pratama', 'Fikri Ramadhan', 'Teguh Santoso', 'Wahyu Hidayat', 'Doni Saputra', 'Ayu Lestari', 'Ratna Sari',
+  'Fitriani Azzahra', 'Melati Putri', 'Indah Permatasari', 'Yuni Kartika',
+  // IX-B
   'Fajar Nugroho', 'Aisyah Putri', 'Rafi Pratama', 'Salsabila Nur', 'Galih Saputra', 'Intan Permata', 'Bayu Wicaksono', 'Citra Kirana',
+  'Irfan Maulana', 'Bagas Setiawan', 'Alif Rahman', 'Surya Dharma', 'Yusuf Alghani', 'Rendra Wijaya', 'Rani Oktaviani', 'Shinta Dewi',
+  'Hani Fadilah', 'Vivi Anggraini', 'Sari Wulandari', 'Dinda Permata',
+  // VIII-A
   'Hafiz Maulana', 'Laila Safitri', 'Yoga Firmansyah', 'Anisa Rahma', 'Reza Pahlevi', 'Mega Ayu', 'Kevin Hartono', 'Nadia Azzahra',
-  'Farhan Alamsyah', 'Tiara Anjani', 'Naufal Hakim', 'Zahra Amelia', 'Arya Wiguna', 'Keisha Putri', 'Daffa Kurniawan', 'Wulan Sari'];
+  'Fahmi Rizki', 'Adit Permana', 'Dicky Ananta', 'Rian Hidayat', 'Fauzan Akbar', 'Eko Prasetya', 'Clara Amanda', 'Erika Puspita',
+  'Novi Rahmawati', 'Winda Kusuma', 'Tasya Amelia', 'Fina Safira',
+  // VII-A
+  'Farhan Alamsyah', 'Tiara Anjani', 'Naufal Hakim', 'Zahra Amelia', 'Arya Wiguna', 'Keisha Putri', 'Daffa Kurniawan', 'Wulan Sari',
+  'Oktaviano Putra', 'Gilang Ramadhan', 'Taufik Nugraha', 'Hendri Saputra', 'Rama Aditya', 'Nanda Firmansyah', 'Alya Ramadhani', 'Devi Anjani',
+  'Putri Ayunda', 'Sinta Maharani', 'Yola Pratiwi', 'Cahya Ningrum'];
 
 const pad = (n, w = 2) => String(n).padStart(w, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -44,9 +58,11 @@ async function seedIfEmpty(q, { isPg, force } = {}) {
   const guru = await q.all('SELECT * FROM guru ORDER BY id');
   await insertMany(q, 'kelas', ['nama', 'tingkat', 'wali_id'], KELAS.map(([n, t]) => [n, t, guru[WALI[n]].id]));
 
-  const siswaRows = NAMA.map((n, i) => [pad(123456 + i, 8), n, i % 2 === 0 ? 'L' : 'P', KELAS[Math.floor(i / 8)][0], 'Aktif', '08123400' + pad(i + 1, 3)]);
+  const siswaRows = NAMA.map((n, i) => [pad(123456 + i, 8), n, i % 2 === 0 ? 'L' : 'P', KELAS[Math.floor(i / 20)][0], 'Aktif', '08123400' + pad(i + 1, 3)]);
   // nama perempuan/laki-laki mengikuti nama aslinya
-  const P = new Set(['Siti Aminah', 'Dewi Lestari', 'Putri Maharani', 'Nabila Zahra', 'Aisyah Putri', 'Salsabila Nur', 'Intan Permata', 'Citra Kirana', 'Laila Safitri', 'Anisa Rahma', 'Mega Ayu', 'Nadia Azzahra', 'Tiara Anjani', 'Zahra Amelia', 'Keisha Putri', 'Wulan Sari']);
+  const P = new Set(['Siti Aminah', 'Dewi Lestari', 'Putri Maharani', 'Nabila Zahra', 'Aisyah Putri', 'Salsabila Nur', 'Intan Permata', 'Citra Kirana', 'Laila Safitri', 'Anisa Rahma', 'Mega Ayu', 'Nadia Azzahra', 'Tiara Anjani', 'Zahra Amelia', 'Keisha Putri', 'Wulan Sari',
+    'Ayu Lestari', 'Ratna Sari', 'Fitriani Azzahra', 'Melati Putri', 'Indah Permatasari', 'Yuni Kartika', 'Rani Oktaviani', 'Shinta Dewi', 'Hani Fadilah', 'Vivi Anggraini', 'Sari Wulandari', 'Dinda Permata',
+    'Clara Amanda', 'Erika Puspita', 'Novi Rahmawati', 'Winda Kusuma', 'Tasya Amelia', 'Fina Safira', 'Alya Ramadhani', 'Devi Anjani', 'Putri Ayunda', 'Sinta Maharani', 'Yola Pratiwi', 'Cahya Ningrum']);
   siswaRows.forEach(r => { r[2] = P.has(r[1]) ? 'P' : 'L'; });
   await insertMany(q, 'siswa', ['nisn', 'nama', 'gender', 'kelas', 'status', 'hp'], siswaRows);
   const siswa = await q.all('SELECT * FROM siswa ORDER BY id');
@@ -104,7 +120,14 @@ async function seedIfEmpty(q, { isPg, force } = {}) {
   await insertMany(q, 'surat', ['no_surat', 'jenis', 'pemohon_id', 'tujuan', 'tgl_izin', 'keperluan', 'tanggal', 'status', 'catatan'], [
     [`001/TU/${yr}`, 'Surat Keterangan Siswa Aktif', u1.id, 'tu', '', 'Syarat beasiswa', iso(now), 'Selesai', 'Silakan ambil di TU.'],
     ['', 'Surat Izin', o1.id, 'wali', iso(kemarin), 'Acara keluarga di luar kota', iso(now), 'Diproses', '']]);
-  await insertMany(q, 'rapor', ['siswa_id', 'catatan'], siswa.slice(0, 8).map(s => [s.id, 'Pertahankan prestasi dan tingkatkan kedisiplinan.']));
+  const CATATAN = [
+    'Pertahankan prestasi dan tingkatkan kedisiplinan.',
+    'Menunjukkan peningkatan yang baik pada semester ini.',
+    'Perlu lebih aktif bertanya dan berdiskusi di kelas.',
+    'Rajin dan disiplin, teruskan semangat belajarnya.',
+    'Cukup baik, namun perlu perbaikan pada tugas harian.',
+    'Sangat baik dalam kegiatan kelompok dan kerja sama.'];
+  await insertMany(q, 'rapor', ['siswa_id', 'catatan'], siswa.map((s, i) => [s.id, CATATAN[i % CATATAN.length]]));
   return true;
 }
 

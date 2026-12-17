@@ -1839,7 +1839,7 @@ SQLite memudahkan pengembangan di laptop tanpa memasang server database. Untuk v
 |---|---|---|
 | Data induk | Admin menambah siswa/guru/kelas | Akun login siswa, orang tua, guru dibuat otomatis; wali kelas tercatat |
 | Jadwal | Admin menyusun (anti-bentrok kelas, guru, ruang) | Siswa/orang tua melihat jadwal kelasnya; guru melihat jadwal mengajarnya |
-| Presensi | Guru mengisi per kelas dan tanggal | Siswa/orang tua melihat riwayat; admin dan guru melihat rekap per periode |
+| Presensi | Guru mengisi per kelas dan tanggal; begitu disimpan, muncul daftar siswa tidak hadir dengan pesan WhatsApp siap kirim ke orang tua | Siswa/orang tua melihat riwayat; admin dan guru melihat rekap per periode |
 | Penilaian | Guru mengisi nilai mapelnya (NA = 30% tugas + 10% kuis + 30% UTS + 30% UAS) | Siswa/orang tua melihat di e-rapor; wali kelas dan admin melihat rapor |
 | E-Rapor | Wali kelas menulis catatan | Siswa/orang tua membaca catatan, bisa dicetak |
 | Keuangan | Admin membuat tagihan per periode/kelas | Orang tua/siswa membayar, admin memverifikasi (terima/tolak) atau mencatat tunai, status berubah di semua pihak |

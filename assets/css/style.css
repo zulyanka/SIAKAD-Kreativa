@@ -7,7 +7,7 @@ body{min-height:100vh}
 #siakad-sidebar{position:fixed;left:0;top:0;height:100vh;width:288px;z-index:60;display:flex;flex-direction:column;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-right:1px solid #e2e8f0;font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#334155;transition:transform .25s ease}
 #siakad-sidebar *{box-sizing:border-box}
 .sk-brand{display:flex;align-items:center;gap:12px;padding:20px 20px 16px;border-bottom:1px solid #eef2f7}
-.sk-brand img{width:42px;height:42px;border-radius:12px}
+.sk-brand img{width:42px;height:42px;border-radius:50%;object-fit:contain}
 .sk-brand b{display:block;font-size:16px;color:#0f172a;line-height:1.2}.sk-brand small{font-size:11px;color:#64748b}
 .sk-nav{flex:1;overflow-y:auto;padding:14px 12px}
 .sk-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;border-radius:10px;font:600 14px "Plus Jakarta Sans",Inter,sans-serif;color:#475569;cursor:pointer;text-decoration:none;text-align:left;transition:background .15s,color .15s}
@@ -74,16 +74,7 @@ body{min-height:100vh}
   *{box-shadow:none!important}
 }
 
-/* ============ Halaman Login: gambar latar ilustrasi ============
-   Taruh gambar di assets/img/backgrounds/ dengan nama login-bg.jpg ATAU login-bg.png.
-   Jika file belum ada, otomatis tampil gradasi biru muda sebagai cadangan. */
-body.login-page{
-  background:
-    url('../img/backgrounds/login-bg.jpg') center / cover no-repeat fixed,
-    url('../img/backgrounds/login-bg.png') center / cover no-repeat fixed,
-    linear-gradient(135deg,#f7faff 0%,#e8f0ff 100%);
-}
-@media (max-width:768px){ body.login-page{background-attachment:scroll} }
+/* ============ Halaman Login: latar lambang sekolah (bukan foto) ============ */
 
 /* ============ Interaksi (modal form, progress, dropdown, chip) ============ */
 .sk-modal-box.sk-wide{max-width:640px}
@@ -220,18 +211,20 @@ body{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--c-text);backgr
 a.sk-btn{text-decoration:none}
 .sk-stat strong{font-size:clamp(20px,2vw,28px);overflow-wrap:anywhere}
 
-/* ============ v3: latar login (pilihan) & polesan tampilan ============ */
-body.login-page{min-height:100vh;background-color:#eef4ff!important;transition:background .5s ease}
-body.login-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--login-bg,radial-gradient(1200px 600px at 10% -10%,#dbe7ff 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#e0f2fe 0,transparent 55%),linear-gradient(160deg,#f5f8ff 0%,#eaf1ff 55%,#f8fbff 100%));transition:background .5s ease}
-body.login-page[data-bg="laut"]{--login-bg:radial-gradient(900px 600px at 0% 0%,#1e3a8a 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#0ea5e9 0,transparent 55%),linear-gradient(160deg,#0b1f5c,#00288e)}
-body.login-page[data-bg="senja"]{--login-bg:radial-gradient(900px 600px at 0% 0%,#fde68a 0,transparent 55%),radial-gradient(800px 500px at 100% 100%,#fb7185 0,transparent 55%),linear-gradient(160deg,#fff7ed,#fde7f3)}
-body.login-page[data-bg="hutan"]{--login-bg:radial-gradient(900px 600px at 0% 0%,#bbf7d0 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#86efac 0,transparent 55%),linear-gradient(160deg,#f0fdf4,#ecfdf5)}
-body.login-page[data-bg="malam"]{--login-bg:radial-gradient(700px 500px at 20% 10%,#4c1d95 0,transparent 60%),radial-gradient(700px 500px at 90% 90%,#1e1b4b 0,transparent 60%),linear-gradient(160deg,#0f172a,#1e1b4b)}
-body.login-page[data-bg="malam"] .sk-login-card,body.login-page[data-bg="laut"] .sk-login-card{background:rgba(15,23,42,.72)!important;color:#e2e8f0}
-body.login-page .sk-login-card{box-shadow:0 30px 60px -20px rgba(0,40,142,.25)!important;border:1px solid rgba(255,255,255,.7)}
-.sk-bgpick{position:relative;z-index:10;display:flex;gap:10px;justify-content:center;align-items:center;margin-top:18px;font:600 12.5px "Plus Jakarta Sans",sans-serif;color:#475569}
-.sk-bgpick button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;padding:0}
-.sk-bgpick button[aria-pressed="true"]{box-shadow:0 0 0 2px #00288e}
+/* ============ v3: latar login & polesan tampilan ============ */
+body.login-page{min-height:100vh;position:relative;background-color:#eef4ff!important}
+/* lapisan 1: gradasi lembut, tetap */
+body.login-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(160deg,#f5f8ff 0%,#eaf1ff 55%,#f8fbff 100%)}
+/* lapisan 2: ilustrasi gedung sekolah/perpustakaan, berwarna senada dengan latar (tidak kontras) */
+body.login-page::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(46vh,380px);z-index:0;pointer-events:none;
+  background-color:#4f7bdb;
+  -webkit-mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDQyMCI+CiAgPCEtLSBJbHVzdHJhc2kgZ2VkdW5nIHNla29sYWgvcGVycHVzdGFrYWFuIChzaWx1ZXQgZmxhdCkgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIzODAsMTY1IDYwMCw0NSA4MjAsMTY1IiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNDAwIiB5PSIxNjUiIHdpZHRoPSI0MDAiIGhlaWdodD0iMjUiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI0MTAiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjQ3MiIgeT0iMTkyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTUzIiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNTM0IiB5PSIxOTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNTMiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI1OTYiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjY1OCIgeT0iMTkyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTUzIiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNzIwIiB5PSIxOTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNTMiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI3ODIiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjM4MCIgeT0iMzQ1IiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iMzU4IiB5PSIzNjMiIHdpZHRoPSI0ODQiIGhlaWdodD0iMTgiIGZpbGw9IiMwMDAiLz4KCiAgPCEtLSBUdW1wdWthbiBidWt1IGtpcmkgLS0+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMjEwIDMwMCkiPgogICAgPHJlY3QgeD0iMTEwIiB5PSIzNjgiIHdpZHRoPSIyMDUiIGhlaWdodD0iMjciIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgICA8cmVjdCB4PSIxMjUiIHk9IjMzOSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9IiMwMDAiLz4KICAgIDxyZWN0IHg9IjEwNSIgeT0iMzExIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjI3IiByeD0iMyIgZmlsbD0iIzAwMCIvPgogICAgPHJlY3QgeD0iMTMyIiB5PSIyODMiIHdpZHRoPSIxNzIiIGhlaWdodD0iMjYiIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgPC9nPgoKICA8IS0tIEJ1a3UgdGVyYnVrYSBkaSB0ZW5nYWggLS0+CiAgPHBhdGggZD0iTTYwMCwyOTggTDQ3MCwzMzAgTDQ3MCwzOTIgTDYwMCwzNjAgWiIgZmlsbD0iIzAwMCIvPgogIDxwYXRoIGQ9Ik02MDAsMjk4IEw3MzAsMzMwIEw3MzAsMzkyIEw2MDAsMzYwIFoiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI1OTMiIHk9IjI5OCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjYyIiBmaWxsPSIjMDAwIi8+CgogIDwhLS0gVG9waSB3aXN1ZGEgKyB0dW1wdWthbiBidWt1IGthbmFuIC0tPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDMgMTAwNSAzMjApIj4KICAgIDxyZWN0IHg9Ijk0MCIgeT0iMzcwIiB3aWR0aD0iMTk1IiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzAwMCIvPgogICAgPHJlY3QgeD0iOTU1IiB5PSIzNDIiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjUiIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgICA8cmVjdCB4PSI5MzUiIHk9IjMxNSIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9IiMwMDAiLz4KICA8L2c+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDAwLDI0NiAxMDkyLDI3OCAxMDAwLDMxMCA5MDgsMjc4IiBmaWxsPSIjMDAwIi8+CiAgPGNpcmNsZSBjeD0iMTAwMCIgY3k9IjI3OCIgcj0iOSIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9Ijk4NCIgeT0iMjc5IiB3aWR0aD0iNzUiIGhlaWdodD0iNiIgcng9IjMiIHRyYW5zZm9ybT0icm90YXRlKDMyIDEwMjEgMjgyKSIgZmlsbD0iIzAwMCIvPgogIDxjaXJjbGUgY3g9IjEwNTIiIGN5PSIzMTIiIHI9IjkiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI5NjUiIHk9IjI4OSIgd2lkdGg9IjcyIiBoZWlnaHQ9IjQyIiByeD0iOCIgZmlsbD0iIzAwMCIvPgo8L3N2Zz4K');
+  mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDQyMCI+CiAgPCEtLSBJbHVzdHJhc2kgZ2VkdW5nIHNla29sYWgvcGVycHVzdGFrYWFuIChzaWx1ZXQgZmxhdCkgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIzODAsMTY1IDYwMCw0NSA4MjAsMTY1IiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNDAwIiB5PSIxNjUiIHdpZHRoPSI0MDAiIGhlaWdodD0iMjUiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI0MTAiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjQ3MiIgeT0iMTkyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTUzIiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNTM0IiB5PSIxOTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNTMiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI1OTYiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjY1OCIgeT0iMTkyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTUzIiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iNzIwIiB5PSIxOTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNTMiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI3ODIiIHk9IjE5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9IjM4MCIgeT0iMzQ1IiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMDAwIi8+CiAgPHJlY3QgeD0iMzU4IiB5PSIzNjMiIHdpZHRoPSI0ODQiIGhlaWdodD0iMTgiIGZpbGw9IiMwMDAiLz4KCiAgPCEtLSBUdW1wdWthbiBidWt1IGtpcmkgLS0+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMjEwIDMwMCkiPgogICAgPHJlY3QgeD0iMTEwIiB5PSIzNjgiIHdpZHRoPSIyMDUiIGhlaWdodD0iMjciIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgICA8cmVjdCB4PSIxMjUiIHk9IjMzOSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9IiMwMDAiLz4KICAgIDxyZWN0IHg9IjEwNSIgeT0iMzExIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjI3IiByeD0iMyIgZmlsbD0iIzAwMCIvPgogICAgPHJlY3QgeD0iMTMyIiB5PSIyODMiIHdpZHRoPSIxNzIiIGhlaWdodD0iMjYiIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgPC9nPgoKICA8IS0tIEJ1a3UgdGVyYnVrYSBkaSB0ZW5nYWggLS0+CiAgPHBhdGggZD0iTTYwMCwyOTggTDQ3MCwzMzAgTDQ3MCwzOTIgTDYwMCwzNjAgWiIgZmlsbD0iIzAwMCIvPgogIDxwYXRoIGQ9Ik02MDAsMjk4IEw3MzAsMzMwIEw3MzAsMzkyIEw2MDAsMzYwIFoiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI1OTMiIHk9IjI5OCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjYyIiBmaWxsPSIjMDAwIi8+CgogIDwhLS0gVG9waSB3aXN1ZGEgKyB0dW1wdWthbiBidWt1IGthbmFuIC0tPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDMgMTAwNSAzMjApIj4KICAgIDxyZWN0IHg9Ijk0MCIgeT0iMzcwIiB3aWR0aD0iMTk1IiBoZWlnaHQ9IjI2IiByeD0iMyIgZmlsbD0iIzAwMCIvPgogICAgPHJlY3QgeD0iOTU1IiB5PSIzNDIiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjUiIHJ4PSIzIiBmaWxsPSIjMDAwIi8+CiAgICA8cmVjdCB4PSI5MzUiIHk9IjMxNSIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9IiMwMDAiLz4KICA8L2c+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDAwLDI0NiAxMDkyLDI3OCAxMDAwLDMxMCA5MDgsMjc4IiBmaWxsPSIjMDAwIi8+CiAgPGNpcmNsZSBjeD0iMTAwMCIgY3k9IjI3OCIgcj0iOSIgZmlsbD0iIzAwMCIvPgogIDxyZWN0IHg9Ijk4NCIgeT0iMjc5IiB3aWR0aD0iNzUiIGhlaWdodD0iNiIgcng9IjMiIHRyYW5zZm9ybT0icm90YXRlKDMyIDEwMjEgMjgyKSIgZmlsbD0iIzAwMCIvPgogIDxjaXJjbGUgY3g9IjEwNTIiIGN5PSIzMTIiIHI9IjkiIGZpbGw9IiMwMDAiLz4KICA8cmVjdCB4PSI5NjUiIHk9IjI4OSIgd2lkdGg9IjcyIiBoZWlnaHQ9IjQyIiByeD0iOCIgZmlsbD0iIzAwMCIvPgo8L3N2Zz4K');
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center bottom;mask-position:center bottom;
+  -webkit-mask-size:min(1100px,94vw) auto;mask-size:min(1100px,94vw) auto;
+  opacity:.14}
+body.login-page .sk-login-card{position:relative;z-index:1;box-shadow:0 30px 60px -20px rgba(0,40,142,.25)!important;border:1px solid rgba(255,255,255,.7)}
 /* halaman aplikasi */
 body:not(.login-page){background:linear-gradient(180deg,#f7f9fe 0%,#f1f5fb 100%)!important}
 .sk-header{box-shadow:0 1px 0 rgba(15,23,42,.03),0 6px 18px -12px rgba(15,23,42,.15)}
@@ -258,3 +251,31 @@ body.page-dash .sk-head .sk-btn:hover{background:rgba(255,255,255,.24)}
 body.page-dash .sk-head .sk-btn-primary{background:#fff;color:#00288e;border-color:#fff}
 body.page-dash .sk-head .sk-btn-primary:hover{background:#eef4ff}
 @media (max-width:640px){body.page-dash .sk-head{padding:20px}}
+
+/* --- polesan visual tambahan --- */
+/* avatar ilustrasi dengan cadangan inisial */
+.sk-ava{position:relative;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.sk-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+/* kartu statistik: ikon dengan gradasi lembut */
+.sk-sic{position:relative;box-shadow:inset 0 0 0 1px rgba(15,23,42,.04)}
+.sk-sic.t-blue{background:linear-gradient(145deg,#EFF6FF,#DCEBFF)}
+.sk-sic.t-green{background:linear-gradient(145deg,#ECFDF5,#D7F7E6)}
+.sk-sic.t-amber{background:linear-gradient(145deg,#FEF3C7,#FDE8A8)}
+.sk-sic.t-red{background:linear-gradient(145deg,#FEE2E2,#FDC9C9)}
+.sk-sic.t-sky{background:linear-gradient(145deg,#F0F9FF,#DFF2FF)}
+/* badge: sedikit kedalaman agar konsisten di semua halaman */
+.sk-bdg{box-shadow:inset 0 0 0 1px rgba(15,23,42,.05)}
+/* tombol WhatsApp */
+.sk-wa{background:#e9fbf0!important;color:#0a7d3d!important;border:1px solid #bdf0d4!important}
+.sk-wa:hover{background:#d9f7e6!important}
+/* empty state yang lebih hidup */
+.sk-empty{position:relative}
+.sk-empty .material-symbols-outlined{background:linear-gradient(145deg,#eef2ff,#f8fafc);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:30px!important}
+/* transisi modal lebih halus */
+.sk-modal{animation:skFade .18s ease}
+.sk-modal-box{animation:skPop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes skFade{from{opacity:0}to{opacity:1}}
+@keyframes skPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* transisi saat pindah konten halaman */
+#isi{animation:skFadeUp .25s ease}
+@keyframes skFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}

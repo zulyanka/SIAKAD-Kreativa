@@ -21,19 +21,21 @@ Perlu Node.js 18 ke atas (`node -v`). Untuk mengembalikan data contoh: `npm run 
 | Siswa | `00123456` | `siswa123` | Ahmad Fauzi, kelas IX-A |
 | Orang Tua | `08123400001` | `ortu123` | orang tua Ahmad Fauzi |
 
-Data contoh: 8 guru, 4 kelas (VII-A, VIII-A, IX-A, IX-B), 32 siswa, jadwal, presensi 10 hari kerja, nilai 8 mata pelajaran, tagihan SPP 3 bulan, pengumuman, dan surat.
-Guru lain memakai NIP masing-masing + `guru123`; siswa NISN `00123456`–`00123487` + `siswa123`; orang tua `08123400001`–`08123400032` + `ortu123`.
+Data contoh: 8 guru, 4 kelas (VII-A, VIII-A, IX-A, IX-B) masing-masing 20 siswa (80 siswa total), jadwal, presensi 10 hari kerja, nilai 8 mata pelajaran, tagihan SPP 3 bulan, pengumuman, surat, dan rapor untuk semua siswa.
+Guru lain memakai NIP masing-masing + `guru123`; siswa NISN `00123456`–`00123535` + `siswa123`; orang tua `08123400001`–`08123400080` + `ortu123`.
 Kolom login terisi otomatis saat peran dipilih.
 
 ## Fitur per peran
 | Peran | Menu |
 |---|---|
 | Admin / TU | Dashboard (grafik), Data Siswa, Data Guru, Data Kelas (wali kelas), Jadwal Pelajaran (anti-bentrok), Rekap Presensi, Nilai Siswa, E-Rapor, Tagihan & Pembayaran (buat, verifikasi, tunai), Pengumuman, Layanan Surat (proses), Kelola Akun, Profil |
-| Guru | Dashboard, Jadwal Mengajar, Input Presensi, Rekap Presensi, Input Nilai (hanya mapelnya), E-Rapor + catatan (hanya jika wali kelas), Pengumuman, Layanan Surat, Profil |
-| Siswa | Dashboard, Jadwal, Presensi Saya, Nilai & E-Rapor, Tagihan SPP (bayar), Pengumuman, Layanan Surat, Profil |
+| Guru | Dashboard, Jadwal Mengajar, Input Presensi (+ hubungi orang tua via WhatsApp), Rekap Presensi, Input Nilai (hanya mapelnya), E-Rapor + catatan (hanya jika wali kelas), Pengumuman, Layanan Surat, Profil |
+| Siswa | Dashboard (+ hubungi wali kelas via WhatsApp), Jadwal, Presensi Saya, Nilai & E-Rapor, Tagihan SPP (bayar), Pengumuman, Layanan Surat, Profil |
 | Orang Tua | Sama seperti siswa, untuk data anaknya |
 
 Hak akses dijaga **di server** (`backend/app.js`), bukan hanya disembunyikan di tampilan. Siswa/orang tua hanya bisa membaca data miliknya; guru hanya kelas dan mapel yang diampu; fitur admin menjawab 403 untuk peran lain.
+
+**Kontak WhatsApp**: guru dapat menghubungi orang tua kapan saja dari halaman Input Presensi, dan otomatis mendapat daftar siswa yang sakit/izin/alpa (lengkap dengan pesan siap kirim) begitu presensi disimpan. Siswa/orang tua dapat menghubungi wali kelasnya dari Dashboard. Tombol ini membuka WhatsApp dengan pesan yang sudah terisi — bukan pengiriman otomatis tanpa interaksi, karena itu memerlukan API WhatsApp Business berbayar yang di luar cakupan tugas ini.
 
 ## Pengujian
 Server harus menyala (`npm start`), lalu: `npm run test:api` (107 pengujian: matriks hak akses + alur lintas peran).

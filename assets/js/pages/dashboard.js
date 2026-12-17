@@ -25,7 +25,8 @@ SIAKAD.ready.then(function (c) {
   }
   function siswa(d) {
     var ortu = me.role === 'ortu', nama = K.esc(d.siswa.nama);
-    K.mount(K.head(ortu ? 'Dashboard Orang Tua' : 'Dashboard Siswa', (ortu ? 'Memantau <b>' + nama + '</b>' : 'Halo, <b>' + nama + '</b>') + ' • Kelas ' + K.esc(d.siswa.kelas) + ' • ' + K.tgl(d.tanggal)) +
+    K.mount(K.head(ortu ? 'Dashboard Orang Tua' : 'Dashboard Siswa', (ortu ? 'Memantau <b>' + nama + '</b>' : 'Halo, <b>' + nama + '</b>') + ' • Kelas ' + K.esc(d.siswa.kelas) + ' • ' + K.tgl(d.tanggal),
+        d.waliKelas ? K.waBtn(d.waliKelas.hp, 'Assalamualaikum Bapak/Ibu ' + d.waliKelas.nama + ', saya orang tua/ananda ' + nama + ' kelas ' + d.siswa.kelas + '. Mohon izin ingin menanyakan sesuatu, terima kasih.', 'Hubungi Wali Kelas (' + d.waliKelas.nama + ')') : '') +
       (d.tagihanBelum.length ? K.alert('warn', 'payments', '<b>' + d.tagihanBelum.length + ' tagihan SPP</b> belum lunas. <a href="keuangan.html">Lihat & bayar</a>') : '') +
       '<div class="sk-g4">' + K.stat('Kehadiran', d.kehadiran.persen + '%', 'how_to_reg', d.kehadiran.persen >= 90 ? 'green' : 'amber', d.kehadiran.hadir + ' dari ' + d.kehadiran.total + ' hari') + K.stat('Rata-rata Nilai', d.rata, 'grade', 'blue', 'dari ' + d.nilai.length + ' mata pelajaran') + K.stat('Alpa', d.kehadiran.alpa, 'event_busy', d.kehadiran.alpa ? 'red' : 'green', 'sakit ' + d.kehadiran.sakit + ' • izin ' + d.kehadiran.izin) + K.stat('Tagihan Belum Lunas', d.tagihanBelum.length, 'receipt_long', d.tagihanBelum.length ? 'red' : 'green') + '</div>' +
       '<div class="sk-g2">' + K.box('Jadwal Hari Ini', jadwalTabel(d.jadwalHariIni, { label: 'Guru', v: function (r) { return K.esc(r.guru); } })) + K.box('Nilai Akhir per Mata Pelajaran', '<div class="sk-body"><div class="sk-chart"><canvas id="c1"></canvas></div></div>') + '</div>' +
