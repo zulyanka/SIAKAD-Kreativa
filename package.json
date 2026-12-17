@@ -1,0 +1,23 @@
+{
+  "name": "siakad-kreativa",
+  "version": "1.0.0",
+  "description": "SIAKAD Akademi Kreativa - frontend + backend (Express + SQLite)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "seed": "node backend/db/seed.js --reset",
+    "test:api": "node backend/test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.0"
+  }
+}
